@@ -6,5 +6,5 @@ from core import views
 urlpatterns = [
     path ('admin/', admin.site.urls), # admin interface
     path('', views.dashboard, name='dashboard'), # displays dashboard
-
+    path('create_project/', views.create_project, name='create_project') # create project form
 ]
