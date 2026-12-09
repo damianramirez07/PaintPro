@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>PaintPro Dashboard</title>
-<head>
+</head>
 <body>
     <h1>PaintPro Dashboard</h1>
     <p>Painting Project Management System</p>
@@ -15,5 +15,32 @@
         <li>Manage Crew Members</li>
         <li>View Estimates and Invoices</li>
     </ul>
+
+    <h2>Painting Projects</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Project Name</th>
+                <th>Customer</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for project in projects %}
+            <tr>
+                <td>{{ project.name }}</td>
+                <td>{{ project.customer_name }}</td>
+                <td>{{ project.description }}</td>
+                <td>{{ project.status }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No projects available.</td>
+            </tr>
+            {% endfor %}
+       able>
 </body>
-</html>
+</html> </tbody>
+    </t
