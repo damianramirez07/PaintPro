@@ -13,4 +13,11 @@ urlpatterns = [
     path('customers/create/', views.create_customer, name='create_customer'),
     path('customers/edit/<int:pk>/', views.edit_customer, name='edit_customer'),
     path('customers/delete/<int:pk>/', views.delete_customer, name='delete_customer'),
+    path('crew/', views.crew, name='crew'),
+    path('crew/add/', views.manage_crew, name='add_crew'),
+    path('crew/edit/<int:pk>/', views.manage_crew, name='edit_crew'),
+
+    path('estimates/', views.estimates, name='estimates'),
+    path('estimates/create/', views.manage_estimate, name='create_estimate'),
+    path('estimates/edit/<int:pk>/', views.manage_estimate, name='edit_estimate'),
 ]

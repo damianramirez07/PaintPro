@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crew Management | PaintPro</title>
+</head>
+<body>
+
+    <h1>Crew Management</h1>
+
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    |
+    <a href="{% url 'add_crew' %}">+ Add Crew Member</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for member in members %}
+        <tr>
+            <td>{{ member.name }}</td>
+            <td>{{ member.phone }}</td>
+            <td>{{ member.role }}</td>
+            <td>{{ member.active|yesno:"Active,Inactive" }}</td>
+            <td>
+                <a href="{% url 'edit_crew' member.pk %}">Edit</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No crew members found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

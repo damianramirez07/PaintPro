@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Estimates | PaintPro</title>
+</head>
+<body>
+
+    <h1>Project Estimates</h1>
+
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    |
+    <a href="{% url 'create_estimate' %}">+ Create Estimate</a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Project</th>
+            <th>Labor</th>
+            <th>Materials</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for estimate in estimates %}
+        <tr>
+            <td>{{ estimate.project.name }}</td>
+            <td>${{ estimate.labor_cost|floatformat:2 }}</td>
+            <td>${{ estimate.material_cost|floatformat:2 }}</td>
+            <td>${{ estimate.total|floatformat:2 }}</td>
+            <td>{{ estimate.status }}</td>
+            <td>
+                <a href="{% url 'edit_estimate' estimate.pk %}">Edit</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No estimates found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

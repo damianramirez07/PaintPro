@@ -20,3 +20,29 @@ class Customer(models.Model):
 
     def __str__(self):
         return self.name
+
+# Crew member information
+class CrewMember(models.Model):
+    name = models.CharField(max_length=100)
+    phone = models.CharField(max_length=20, blank=True)
+    role = models.CharField(max_length=50)
+    active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.name
+
+
+# Painting project estimates
+class Estimate(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE)
+    labor_cost = models.DecimalField(max_digits=10, decimal_places=2)
+    material_cost = models.DecimalField(max_digits=10, decimal_places=2)
+    status = models.CharField(max_length=50, default='Pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    @property
+    def total(self):
+        return self.labor_cost + self.material_cost
+
+    def __str__(self):
+        return self.project.name

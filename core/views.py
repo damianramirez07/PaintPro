@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Project, Customer
-from .forms import ProjectForm, CustomerForm
+from .models import Project, Customer, CrewMember, Estimate
+from .forms import ProjectForm, CustomerForm, CrewMemberForm, EstimateForm
 
 # Main Dashboard
 def dashboard(request):
@@ -118,4 +118,55 @@ def delete_customer(request, pk):
 
     return render(request, 'core/delete_customer.html', {
         'customer': customer
+    })
+
+# Crew management
+def crew(request):
+    return render(request, 'core/crew.html', {
+        'members': CrewMember.objects.all()
+    })
+
+
+def manage_crew(request, pk=None):
+    member = get_object_or_404(CrewMember, pk=pk) if pk else None
+
+    form = CrewMemberForm(
+        request.POST if request.method == 'POST' else None,
+        instance=member
+    )
+
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('crew')
+
+    return render(request, 'core/manage_form.html', {
+        'form': form,
+        'title': 'Edit Crew Member' if member else 'Add Crew Member',
+        'back_url': 'crew'
+    })
+
+
+# Estimate management
+def estimates(request):
+    return render(request, 'core/estimates.html', {
+        'estimates': Estimate.objects.select_related('project').all()
+    })
+
+
+def manage_estimate(request, pk=None):
+    estimate = get_object_or_404(Estimate, pk=pk) if pk else None
+
+    form = EstimateForm(
+        request.POST if request.method == 'POST' else None,
+        instance=estimate
+    )
+
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('estimates')
+
+    return render(request, 'core/manage_form.html', {
+        'form': form,
+        'title': 'Edit Estimate' if estimate else 'Create Estimate',
+        'back_url': 'estimates'
     })

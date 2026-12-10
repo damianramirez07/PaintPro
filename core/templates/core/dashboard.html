@@ -12,9 +12,13 @@
         <a href="{% url 'dashboard' %}">Dashboard</a>
         |
         <a href="{% url 'customers' %}">Customers</a>
+        |
+        <a href="{% url 'crew' %}">Crew Members</a>
+        |
+        <a href="{% url 'estimates' %}">Estimates</a>
     </nav>
 
-<h2>Project Overview</h2>
+    <h2>Project Overview</h2>
 
     <p>Total Projects: {{ total_projects }}</p>
     <p>Pending: {{ pending_projects }}</p>
