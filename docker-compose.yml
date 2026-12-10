@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - paintpro_data:/data
+    environment:
+      - DJANGO_DB_PATH=/data/db.sqlite3
+
+volumes:
+  paintpro_data:

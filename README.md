@@ -1,53 +1,98 @@
 # PaintPro
 Web application for residential and commercial painting businesses.
 
-# Exceutive Summary
-PaintPro is a web application designed to help painting companies organize and support daily operations. The goal is to provide a centralized platform where business owners can manage painting projects, assign crew members to job sites, maintain customer 
-information, create estimates, and track invoices. The app features a dashboard that displays active and completed project, expected revenue, payments received, and outstanding customer balances.
+# Overview
+PaintPro is a web application designed to help painting companies organize and support daily operations. The app provides a centralized platform for managing project, customers, crews and project estimates.
 
-The app also supports multiple user roles, including business owner, administartor, crew members. Role-based access controls help ensure that employees can access the information needed for their responsibliies.
+# Features
+* Dashboard includes project stats and statuses
+* Create, edit, delete projects/customers
+* Add/update crew members
+* Create estimates
+* Automatically calculate total costs
+* User Authentication
 
-# Installation
-1. Clone Repository
-``` powershell
+# Technology
+Python, Django, HTML, SQLite, Docker
+
+## Getting Started with Docker (Recommended)
+
+### Prerequisites
+- Git
+- Docker Desktop
+
+### Step 1: Clone Repository
+
+```bash
 git clone https://github.com/damianramirez07/PaintPro.git
-```
-2. Navigate to project folder
-```powershell 
 cd PaintPro
 ```
-3. Create virtual environment
+
+### Step 2: Start Application
+Open Docker Desktop and Run:
+
+```bash
+docker compose up --build -d
+```
+
+### Step 3: Create a User
+```bash
+docker compose exec web python manage.py createsuperuser
+```
+Follow prompts to create username/password. 
+
+### Step 4: Access the Application
+Open a web browser and navigate to:
+[http://localhost:8000/](http://localhost:8000/)
+
+Log in using account created.
+
+### Stop the Application
+```bash
+docker compose down
+```
+
+## Running App Locally
+If Docker is unavailable, the app can be run locally using Python.
+From the PaintPro directory, create and activate a virtual environment (Windows Powershell):
+
 ```powershell
 python -m venv venv
+.\venv\Scripts\Activate.ps1
 ```
 
-4. Activate virtual environment
-```powershell 
-.\venv\Scripts\Activate.ps1 
-```
-
-Note: If you receive an error, run the following before moving onto next step: 
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-
-5. Install Django
-```powershell 
-python -m pip install Django==5.2.19
-```
-
-6. Apply migrations
-```powershell
- python manage.py migrate
-```
-
-# Getting Started
-1. Once the app is installed start the Django server
+Install dependencies and start the application:
+```bash 
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
+```
+Open a web browser and navigate to:
+[http://localhost:8000/](http://localhost:8000/)
 
-2. Open a web browser and go to:
-http://127.0.0.1:8000/
+# Security Controls
+- User Authentication
+- Password hashing
+- CSRF protection
+- Restricted access to authenticated users
 
-Note: Ctr + C to stop server 
+# Automated Testing
+The application includes 17 automated tests that include authentication, app function, input validation, and unauthorized access.
 
-# License
+Run tests locally:
+```bash
+python manage.py test core.tests -v 2
+```
 
-PaintPro is licensed under MIT License. Check out the LICENSE file for more details.
+Run tests with Docker:
+```bash
+docker compose exec web python manage.py test core.tests -v 2
+```
+Github Actions is setup to automatically run tests when changes are pushed to the main branch
+
+## Developer
+Damian Ramirez
+
+
+
