@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | PaintPro</title>
+</head>
+<body>
+
+    <h1>PaintPro</h1>
+    <p>Painting Project Management System</p>
+
+    <h2>Sign In</h2>
+
+    {% if form.errors %}
+        <p style="color: red;">
+            Invalid username or password.
+        </p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <button type="submit">Sign In</button>
+    </form>
+
+</body>
+</html>

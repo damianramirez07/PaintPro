@@ -1,7 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Project, Customer, CrewMember, Estimate
 from .forms import ProjectForm, CustomerForm, CrewMemberForm, EstimateForm
+from django.contrib.auth.decorators import login_required
 
+@login_required
 # Main Dashboard
 def dashboard(request):
     projects = Project.objects.all() # Grab all the projects in the DB
@@ -15,7 +17,7 @@ def dashboard(request):
 
     })
 
-
+@login_required
 # Create a new painting project 
 def create_project(request):
     if request.method == 'POST':
@@ -32,6 +34,7 @@ def create_project(request):
         'form': form
     })
 
+@login_required
 # Edit existing project
 def edit_project(request, pk):
     project = get_object_or_404(Project, pk=pk)
@@ -50,7 +53,7 @@ def edit_project(request, pk):
         'project': project
     })
 
-
+@login_required
 # Delete a project
 def delete_project(request, pk):
     project = get_object_or_404(Project, pk=pk)
@@ -62,7 +65,7 @@ def delete_project(request, pk):
     return render(request, 'core/delete_project.html', {
         'project': project
     })
-
+@login_required
 # Display all customers
 def customers(request):
     customers = Customer.objects.all().order_by('name')
@@ -71,7 +74,7 @@ def customers(request):
         'customers': customers
     })
 
-
+@login_required
 # Create a customer
 def create_customer(request):
     if request.method == 'POST':
@@ -88,7 +91,7 @@ def create_customer(request):
         'title': 'Create Customer'
     })
 
-
+@login_required
 # Edit a customer
 def edit_customer(request, pk):
     customer = get_object_or_404(Customer, pk=pk)
@@ -107,7 +110,7 @@ def edit_customer(request, pk):
         'title': 'Edit Customer'
     })
 
-
+@login_required
 # Delete a customer
 def delete_customer(request, pk):
     customer = get_object_or_404(Customer, pk=pk)
@@ -119,14 +122,14 @@ def delete_customer(request, pk):
     return render(request, 'core/delete_customer.html', {
         'customer': customer
     })
-
+@login_required
 # Crew management
 def crew(request):
     return render(request, 'core/crew.html', {
         'members': CrewMember.objects.all()
     })
 
-
+@login_required
 def manage_crew(request, pk=None):
     member = get_object_or_404(CrewMember, pk=pk) if pk else None
 
@@ -145,14 +148,14 @@ def manage_crew(request, pk=None):
         'back_url': 'crew'
     })
 
-
+@login_required
 # Estimate management
 def estimates(request):
     return render(request, 'core/estimates.html', {
         'estimates': Estimate.objects.select_related('project').all()
     })
 
-
+@login_required
 def manage_estimate(request, pk=None):
     estimate = get_object_or_404(Estimate, pk=pk) if pk else None
 

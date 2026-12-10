@@ -18,6 +18,13 @@
         <a href="{% url 'estimates' %}">Estimates</a>
     </nav>
 
+    <p>Welcome, {{ request.user.username }}</p>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
     <h2>Project Overview</h2>
 
     <p>Total Projects: {{ total_projects }}</p>
