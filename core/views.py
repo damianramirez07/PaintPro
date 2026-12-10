@@ -23,7 +23,7 @@ def create_project(request):
 
         if form.is_valid():
             form.save()
-            return redirect('Dashboard')
+            return redirect('dashboard')
 
     else:
         form = ProjectForm()
