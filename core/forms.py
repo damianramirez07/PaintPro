@@ -1,5 +1,5 @@
 from django import forms
-from .models import Project
+from .models import Project, Customer
 
 # Form used to create painting projects
 class ProjectForm(forms.ModelForm):
@@ -18,3 +18,9 @@ class ProjectForm(forms.ModelForm):
         widgets = {
             'description': forms.Textarea(attrs={'rows': 4}),
         }
+
+# Form used to manage customers
+class CustomerForm(forms.ModelForm):
+    class Meta:
+        model = Customer
+        fields = ['name', 'phone', 'email', 'address']

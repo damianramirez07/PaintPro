@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }} | PaintPro</title>
+</head>
+<body>
+
+    <h1>{{ title }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save Customer</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'customers' %}">Back to Customers</a>
+
+</body>
+</html>

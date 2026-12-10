@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Project
-from .forms import ProjectForm
+from .models import Project, Customer
+from .forms import ProjectForm, CustomerForm
 
 # Main Dashboard
 def dashboard(request):
@@ -61,4 +61,61 @@ def delete_project(request, pk):
 
     return render(request, 'core/delete_project.html', {
         'project': project
+    })
+
+# Display all customers
+def customers(request):
+    customers = Customer.objects.all().order_by('name')
+
+    return render(request, 'core/customers.html', {
+        'customers': customers
+    })
+
+
+# Create a customer
+def create_customer(request):
+    if request.method == 'POST':
+        form = CustomerForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('customers')
+    else:
+        form = CustomerForm()
+
+    return render(request, 'core/customer_form.html', {
+        'form': form,
+        'title': 'Create Customer'
+    })
+
+
+# Edit a customer
+def edit_customer(request, pk):
+    customer = get_object_or_404(Customer, pk=pk)
+
+    if request.method == 'POST':
+        form = CustomerForm(request.POST, instance=customer)
+
+        if form.is_valid():
+            form.save()
+            return redirect('customers')
+    else:
+        form = CustomerForm(instance=customer)
+
+    return render(request, 'core/customer_form.html', {
+        'form': form,
+        'title': 'Edit Customer'
+    })
+
+
+# Delete a customer
+def delete_customer(request, pk):
+    customer = get_object_or_404(Customer, pk=pk)
+
+    if request.method == 'POST':
+        customer.delete()
+        return redirect('customers')
+
+    return render(request, 'core/delete_customer.html', {
+        'customer': customer
     })
