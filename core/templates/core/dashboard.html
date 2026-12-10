@@ -1,34 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
     <title>PaintPro Dashboard</title>
 </head>
 <body>
+
     <h1>PaintPro Dashboard</h1>
     <p>Painting Project Management System</p>
 
-    <h2>Dashboard</h2>
-    <ul>
-        <li>Manage Projects</li>
-        <li>Manage Customers</li>
-        <li>Manage Crew Members</li>
-        <li>View Estimates and Invoices</li>
-    </ul>
+    <h2>Project Overview</h2>
+
+    <p>Total Projects: {{ total_projects }}</p>
+    <p>Pending: {{ pending_projects }}</p>
+    <p>In Progress: {{ active_projects }}</p>
+    <p>Completed: {{ completed_projects }}</p>
 
     <h2>Painting Projects</h2>
+
     <a href="{% url 'create_project' %}">+ Create Project</a>
+
     <br><br>
 
-    <table border="1">
+    <table border="1" cellpadding="10">
         <thead>
             <tr>
                 <th>Project Name</th>
                 <th>Customer</th>
                 <th>Description</th>
                 <th>Status</th>
+                <th>Actions</th>
             </tr>
         </thead>
+
         <tbody>
             {% for project in projects %}
             <tr>
@@ -36,13 +39,19 @@
                 <td>{{ project.customer_name }}</td>
                 <td>{{ project.description }}</td>
                 <td>{{ project.status }}</td>
+                <td>
+                    <a href="{% url 'edit_project' project.pk %}">Edit</a>
+                    |
+                    <a href="{% url 'delete_project' project.pk %}">Delete</a>
+                </td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="4">No projects available.</td>
+                <td colspan="5">No projects found.</td>
             </tr>
             {% endfor %}
-       able>
+        </tbody>
+    </table>
+
 </body>
-</html> </tbody>
-    </t
+</html>
